@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calorix Digital - Agencia de Edición de Video</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'DM Sans',sans-serif;background:#0a0a0a;color:#f0f0f0;padding:0}
+  .cx-hero{background:#0a0a0a;border-bottom:1px solid #1e1e1e;padding:2.5rem 2rem 2rem;text-align:center;position:relative;overflow:hidden}
+  .cx-hero::before{content:'';position:absolute;top:-60px;left:50%;transform:translateX(-50%);width:380px;height:220px;background:radial-gradient(ellipse,rgba(220,90,30,0.15) 0%,transparent 70%);pointer-events:none}
+  .cx-logo-img{width:90px;height:90px;object-fit:contain;display:block;margin:0 auto 12px;filter:drop-shadow(0 0 14px rgba(220,90,30,0.5))}
+  .cx-logo-text{font-family:'Bebas Neue',sans-serif;font-size:52px;letter-spacing:4px;color:#fff;line-height:1}
+  .cx-logo-text span{color:#e05a1e}
+  .cx-tagline{font-size:12px;color:#6b7280;letter-spacing:3px;text-transform:uppercase;margin:6px 0 0}
+  .cx-badge{display:inline-block;background:#e05a1e;color:#fff;font-size:11px;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;padding:4px 14px;border-radius:2px;margin-top:14px}
+  .cx-ig-link{display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-size:12px;color:#9ca3af;letter-spacing:1px;text-decoration:none}
+  .cx-ig-dot{width:8px;height:8px;border-radius:50%;background:linear-gradient(135deg,#f97316,#ec4899,#8b5cf6)}
+  .cx-section{padding:2rem;border-bottom:1px solid #1a1a1a;max-width:900px;margin:0 auto}
+  .cx-section-label{font-size:11px;color:#e05a1e;letter-spacing:3px;text-transform:uppercase;font-weight:500;margin:0 0 1.2rem}
+  .cx-services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+  .cx-service-card{background:#111;border:1px solid #1f1f1f;border-radius:6px;padding:1rem 1.1rem}
+  .cx-service-icon{font-size:22px;margin-bottom:8px;display:block}
+  .cx-service-name{font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:1px;color:#fff;margin:0 0 4px}
+  .cx-service-desc{font-size:12px;color:#6b7280;margin:0;line-height:1.5}
+  .cx-before-after{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+  .cx-ba-box{border-radius:6px;padding:1.1rem;text-align:center}
+  .cx-ba-before{background:#131313;border:1px solid #222}
+  .cx-ba-after{background:#170d06;border:1px solid #3b1f0a}
+  .cx-ba-label{font-size:10px;letter-spacing:2px;text-transform:uppercase;font-weight:500;margin:0 0 10px}
+  .cx-ba-before .cx-ba-label{color:#4b5563}
+  .cx-ba-after .cx-ba-label{color:#e05a1e}
+  .cx-ba-items{list-style:none;padding:0;margin:0;font-size:12px;text-align:left}
+  .cx-ba-before .cx-ba-items{color:#6b7280}
+  .cx-ba-after .cx-ba-items{color:#fdba74}
+  .cx-ba-items li{padding:4px 0;border-bottom:1px solid #1f1f1f}
+  .cx-ba-items li:last-child{border-bottom:none}
+  .cx-arrow-row{text-align:center;color:#e05a1e;font-size:20px;margin:4px 0 10px}
+  .cx-process{display:flex;flex-direction:column}
+  .cx-step{display:flex;align-items:flex-start;gap:14px;padding:14px 0;border-bottom:1px solid #151515}
+  .cx-step:last-child{border-bottom:none}
+  .cx-step-num{font-family:'Bebas Neue',sans-serif;font-size:30px;color:#e05a1e;line-height:1;min-width:36px}
+  .cx-step-title{font-size:14px;font-weight:500;color:#e5e7eb;margin:0 0 2px}
+  .cx-step-desc{font-size:12px;color:#6b7280;margin:0;line-height:1.5}
+  .cx-pricing-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+  .cx-plan{background:#111;border:1px solid #1f1f1f;border-radius:6px;padding:1.2rem 1rem;text-align:center}
+  .cx-plan.featured{border-color:#e05a1e;background:#120b05}
+  .cx-plan-name{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#9ca3af;margin:0 0 8px}
+  .cx-plan.featured .cx-plan-name{color:#e05a1e}
+  .cx-plan-price{font-family:'Bebas Neue',sans-serif;font-size:34px;color:#fff;letter-spacing:1px;line-height:1;margin:0 0 2px}
+  .cx-plan-unit{font-size:11px;color:#4b5563;margin:0 0 12px}
+  .cx-plan-features{list-style:none;padding:0;margin:0;font-size:12px;color:#9ca3af;text-align:left}
+  .cx-plan-features li{padding:4px 0;border-bottom:1px solid #1a1a1a}
+  .cx-plan-features li:last-child{border-bottom:none}
+  .cx-plan-features li::before{content:'✓ ';color:#e05a1e;font-weight:500}
+  .cx-videos-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+  .cx-video-card{background:#111;border:1px solid #1f1f1f;border-radius:8px;overflow:hidden}
+  .cx-video-embed{width:100%;aspect-ratio:9/16;border:none;display:block}
+  .cx-video-info{padding:14px}
+  .cx-video-title{font-family:'Bebas Neue',sans-serif;font-size:19px;letter-spacing:1px;color:#fff;margin:0 0 4px}
+  .cx-video-meta{font-size:11px;color:#6b7280;margin:0 0 10px}
+  .cx-video-tags{display:flex;gap:6px;flex-wrap:wrap}
+  .cx-video-tag{background:#1a1a1a;border:1px solid #2a2a2a;color:#9ca3af;font-size:10px;letter-spacing:1px;padding:3px 8px;border-radius:2px;text-transform:uppercase}
+  .cx-testimonials{display:flex;flex-direction:column;gap:10px}
+  .cx-testi{background:#111;border:1px solid #1f1f1f;border-left:3px solid #e05a1e;border-radius:6px;padding:1.1rem 1.2rem}
+  .cx-testi-quote{font-size:13px;color:#d1d5db;line-height:1.6;margin:0 0 10px;font-style:italic}
+  .cx-testi-quote::before{content:'"';color:#e05a1e;font-size:20px;font-style:normal}
+  .cx-testi-quote::after{content:'"';color:#e05a1e;font-size:20px;font-style:normal}
+  .cx-testi-footer{display:flex;align-items:center;gap:10px}
+  .cx-testi-avatar{width:36px;height:36px;border-radius:50%;background:#1e1008;border:1px solid #3b2010;display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:14px;color:#e05a1e;flex-shrink:0}
+  .cx-testi-name{font-size:13px;font-weight:500;color:#fff;margin:0}
+  .cx-testi-role{font-size:11px;color:#6b7280;margin:0}
+  .cx-stars{color:#e05a1e;font-size:13px;margin-left:auto;letter-spacing:2px}
+  .cx-contact-card{background:#111;border:1px solid #1f1f1f;border-radius:8px;padding:1.5rem}
+  .cx-contact-brand{font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:2px;color:#fff;margin:0 0 4px}
+  .cx-contact-role{font-size:12px;color:#e05a1e;letter-spacing:2px;text-transform:uppercase;margin:0 0 20px}
+  .cx-contact-row{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid #1a1a1a;font-size:13px}
+  .cx-contact-row:last-child{border-bottom:none}
+  .cx-contact-icon{width:34px;height:34px;border-radius:4px;background:#160e05;border:1px solid #3b2010;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+  .cx-contact-info{color:#d1d5db;margin:0}
+  .cx-contact-sub{font-size:11px;color:#4b5563;margin:0}
+  .cx-ig-contact{color:#c084fc}
+  .cx-cta-bar{background:#e05a1e;padding:2rem;text-align:center}
+  .cx-cta-title{font-family:'Bebas Neue',sans-serif;font-size:32px;letter-spacing:2px;color:#fff;margin:0 0 6px}
+  .cx-cta-sub{font-size:13px;color:rgba(255,255,255,0.8);margin:0 0 16px;letter-spacing:1px}
+  .cx-cta-btn{background:#fff;color:#e05a1e;border:none;font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:2px;padding:12px 32px;border-radius:3px;cursor:pointer;text-decoration:none;display:inline-block}
+  .cx-platforms{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .cx-platform-pill{background:#1a1a1a;border:1px solid #2a2a2a;color:#9ca3af;font-size:11px;letter-spacing:1px;padding:4px 12px;border-radius:2px;text-transform:uppercase}
+  @media(max-width:600px){
+    .cx-logo-text{font-size:38px}
+    .cx-before-after{grid-template-columns:1fr}
+    .cx-videos-grid{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+  <div class="cx-hero">
+    <p class="cx-logo-text">CALORIX<span>.</span>DIGITAL</p>
+    <p class="cx-tagline">Agencia de Edición de Video</p>
+    <span class="cx-badge">Reels · YouTube · TikTok</span><br>
+    <a class="cx-ig-link" href="https://instagram.com/calorixdigital" target="_blank">
+      <span class="cx-ig-dot"></span>@calorixdigital
+    </a>
+  </div>
+
+  <div class="cx-section">
+    <p class="cx-section-label">Servicios</p>
+    <div class="cx-services-grid">
+      <div class="cx-service-card"><span class="cx-service-icon">🎬</span><p class="cx-service-name">Reels & Shorts</p><p class="cx-service-desc">Videos virales de 15–60 seg para Instagram, TikTok y YouTube Shorts</p></div>
+      <div class="cx-service-card"><span class="cx-service-icon">📺</span><p class="cx-service-name">YouTube</p><p class="cx-service-desc">Edición completa con gráficos, captions y color grading</p></div>
+      <div class="cx-service-card"><span class="cx-service-icon">🔁</span><p class="cx-service-name">Antes & Después</p><p class="cx-service-desc">Transformaciones visuales de alto impacto para mostrar resultados</p></div>
+      <div class="cx-service-card"><span class="cx-service-icon">🎨</span><p class="cx-service-name">Color Grading</p><p class="cx-service-desc">LUTs y paletas cinematográficas con identidad visual única</p></div>
+    </div>
+    <div class="cx-platforms">
+      <span class="cx-platform-pill">Instagram</span>
+      <span class="cx-platform-pill">TikTok</span>
+      <span class="cx-platform-pill">YouTube</span>
+      <span class="cx-platform-pill">Motivación</span>
+      <span class="cx-platform-pill">Fitness</span>
+      <span class="cx-platform-pill">Negocios</span>
+    </div>
+  </div>
+
+  <div class="cx-section">
+    <p class="cx-section-label">Trabajos Recientes</p>
+    <div class="cx-videos-grid">
+      <div class="cx-video-card">
+        <iframe class="cx-video-embed" src="https://www.youtube.com/embed/KZjiff7CG6s" title="Video 01 - Calorix Digital" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        <div class="cx-video-info">
+          <p class="cx-video-title">Reel de Fitness</p>
+          <p class="cx-video-meta">YouTube Shorts · Calorix Digital</p>
+          <div class="cx-video-tags"><span class="cx-video-tag">Antes/Después</span><span class="cx-video-tag">Color Grading</span><span class="cx-video-tag">Captions</span></div>
+        </div>
+      </div>
+      <div class="cx-video-card">
+        <iframe class="cx-video-embed" src="https://www.youtube.com/embed/ZZc_YbKjOAo" title="Video 02 - Calorix Digital" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        <div class="cx-video-info">
+          <p class="cx-video-title">Reel de Motivación</p>
+          <p class="cx-video-meta">YouTube Shorts · Calorix Digital</p>
+          <div class="cx-video-tags"><span class="cx-video-tag">Hook Poderoso</span><span class="cx-video-tag">Beat Sync</span><span class="cx-video-tag">Subtítulos</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cx-section">
+    <p class="cx-section-label">Resultado: Antes & Después</p>
+    <div class="cx-before-after">
+      <div class="cx-ba-box cx-ba-before">
+        <p class="cx-ba-label">Sin edición</p>
+        <ul class="cx-ba-items">
+          <li>Video crudo sin cortes</li>
+          <li>Sin captions ni textos</li>
+          <li>Colores planos</li>
+          <li>Sin música ni efectos</li>
+          <li>Poco engagement</li>
+        </ul>
+      </div>
+      <div class="cx-ba-box cx-ba-after">
+        <p class="cx-ba-label">Con Calorix</p>
+        <ul class="cx-ba-items">
+          <li>Hook poderoso en 3 seg</li>
+          <li>Captions animados</li>
+          <li>Color grading premium</li>
+          <li>Beat sync + transiciones</li>
+          <li>Más vistas y retención</li>
+        </ul>
+      </div>
+    </div>
+    <div class="cx-arrow-row">↑ Así transformamos tu contenido ↑</div>
+  </div>
+
+  <div class="cx-section">
+    <p class="cx-section-label">Proceso de Trabajo</p>
+    <div class="cx-process">
+      <div class="cx-step"><span class="cx-step-num">01</span><div><p class="cx-step-title">Recibimos tu material</p><p class="cx-step-desc">Clips, audio o guión por WhatsApp o Google Drive</p></div></div>
+      <div class="cx-step"><span class="cx-step-num">02</span><div><p class="cx-step-title">Editamos tu video</p><p class="cx-step-desc">Hook, cortes, captions, música, color y efectos</p></div></div>
+      <div class="cx-step"><span class="cx-step-num">03</span><div><p class="cx-step-title">Revisión y entrega</p><p class="cx-step-desc">Entrega en 24–48 hrs con 1 ronda de revisiones incluida</p></div></div>
+      <div class="cx-step"><span class="cx-step-num">04</span><div><p class="cx-step-title">Publicamos contigo</p><p class="cx-step-desc">Captions, hashtags y estrategia de publicación</p></div></div>
+    </div>
+  </div>
+
+  <div class="cx-section">
+    <p class="cx-section-label">Planes</p>
+    <div class="cx-pricing-grid">
+      <div class="cx-plan"><p class="cx-plan-name">Básico</p><p class="cx-plan-price">$15</p><p class="cx-plan-unit">USD / video</p><ul class="cx-plan-features"><li>1 Reel o Short</li><li>Captions básicos</li><li>Entrega en 48h</li></ul></div>
+      <div class="cx-plan featured"><p class="cx-plan-name">⭐ Pro</p><p class="cx-plan-price">$35</p><p class="cx-plan-unit">USD / video</p><ul class="cx-plan-features"><li>Reel + 1 YouTube</li><li>Color grading</li><li>Captions animados</li><li>Entrega en 24h</li></ul></div>
+      <div class="cx-plan"><p class="cx-plan-name">Mensual</p><p class="cx-plan-price">$120</p><p class="cx-plan-unit">USD / mes</p><ul class="cx-plan-features"><li>8 Reels al mes</li><li>Estrategia de contenido</li><li>Prioridad de entrega</li><li>Revisiones ilimitadas</li></ul></div>
+    </div>
+  </div>
+
+  <div class="cx-section">
+    <p class="cx-section-label">Testimonios</p>
+    <div class="cx-testimonials">
+      <div class="cx-testi"><p class="cx-testi-quote">Calorix Digital transformó mis Reels por completo. Antes tenía 200 vistas por video, ahora supero los 15 mil.</p><div class="cx-testi-footer"><div class="cx-testi-avatar">MR</div><div><p class="cx-testi-name">María R.</p><p class="cx-testi-role">Creadora fitness · Instagram</p></div><span class="cx-stars">★★★★★</span></div></div>
+      <div class="cx-testi"><p class="cx-testi-quote">Contraté a Calorix para mis videos de negocios en TikTok. Color grading profesional y entrega súper rápida.</p><div class="cx-testi-footer"><div class="cx-testi-avatar">CA</div><div><p class="cx-testi-name">Carlos A.</p><p class="cx-testi-role">Emprendedor digital · TikTok</p></div><span class="cx-stars">★★★★★</span></div></div>
+      <div class="cx-testi"><p class="cx-testi-quote">Mis videos de motivación nunca habían tenido tanto alcance. Calorix sabe cómo retener la audiencia de principio a fin.</p><div class="cx-testi-footer"><div class="cx-testi-avatar">LP</div><div><p class="cx-testi-name">Luis P.</p><p class="cx-testi-role">Coach de vida · YouTube Shorts</p></div><span class="cx-stars">★★★★★</span></div></div>
+    </div>
+  </div>
+
+  <div class="cx-section">
+    <p class="cx-section-label">Contacto</p>
+    <div class="cx-contact-card">
+      <p class="cx-contact-brand">Calorix Digital</p>
+      <p class="cx-contact-role">Agencia de Edición de Video · Santiago, Chile</p>
+      <div class="cx-contact-row"><div class="cx-contact-icon">📱</div><div><p class="cx-contact-info">+56 9 7316 1703</p><p class="cx-contact-sub">WhatsApp principal</p></div></div>
+      <div class="cx-contact-row"><div class="cx-contact-icon">📲</div><div><p class="cx-contact-info">+56 9 8413 1428</p><p class="cx-contact-sub">WhatsApp secundario</p></div></div>
+      <div class="cx-contact-row"><div class="cx-contact-icon">📸</div><div><p class="cx-contact-info cx-ig-contact">@calorixdigital</p><p class="cx-contact-sub">Instagram</p></div></div>
+      <div class="cx-contact-row"><div class="cx-contact-icon">📍</div><div><p class="cx-contact-info">Santiago, Chile</p><p class="cx-contact-sub">Atención remota · Todo Latinoamérica</p></div></div>
+    </div>
+  </div>
+
+  <div class="cx-cta-bar">
+    <p class="cx-cta-title">¿Listo para hacer crecer tu canal?</p>
+    <p class="cx-cta-sub">Primera consulta gratis — escríbenos hoy</p>
+    <a class="cx-cta-btn" href="https://wa.me/56973161703" target="_blank">CONTÁCTANOS POR WHATSAPP ↗</a>
+  </div>
+
+</body>
+</html>
